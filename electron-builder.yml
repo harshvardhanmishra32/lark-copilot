@@ -1,0 +1,48 @@
+appId: com.larkcopilot.desktop
+productName: Lark Copilot
+directories:
+  output: release-final
+  buildResources: build
+afterPack: scripts/local-mac-sign.cjs
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+  - "!**/.env*"
+  - "!.backups/**"
+  - "!tests/**"
+  - "!docs/**"
+  - "!node_modules/**"
+asarUnpack:
+  - "dist/assets/pdf.worker*.mjs"
+mac:
+  icon: build/icon.png
+  category: public.app-category.productivity
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+    - target: zip
+      arch:
+        - arm64
+        - x64
+  hardenedRuntime: true
+  entitlements: electron/entitlements.mac.plist
+  entitlementsInherit: electron/entitlements.mac.plist
+  extendInfo:
+    NSMicrophoneUsageDescription: Lark Copilot uses the microphone for real-time speech transcription during interviews and practice sessions.
+    NSScreenCaptureUsageDescription: Lark Copilot captures screenshots on demand when you trigger screenshot analysis.
+    NSAudioCaptureUsageDescription: Lark Copilot captures system audio on demand for real-time interview transcription.
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true

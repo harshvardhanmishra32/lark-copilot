@@ -1,0 +1,53 @@
+{
+  "name": "lark-copilot",
+  "version": "1.0.0",
+  "description": "Local-first AI interview & meeting copilot with real-time speech recognition, transparent overlay, screen-share privacy, mock interviews, and Gemini model switching.",
+  "main": "dist-electron/main.js",
+  "author": "Local Build",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "dev:electron": "tsc -p tsconfig.electron.json && npm run build:preload && electron .",
+    "dev:desktop": "concurrently -k \"vite\" \"wait-on tcp:5173 && tsc -p tsconfig.electron.json && npm run build:preload && VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+    "build:preload": "esbuild electron/preload.ts --bundle --platform=node --external:electron --format=cjs --outfile=dist-electron/preload.js",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json && npm run build:preload",
+    "build": "npm run build:renderer && npm run build:electron",
+    "build:mac": "npm run build && electron-builder --mac",
+    "build:win": "npm run build && electron-builder --win",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "preview": "vite preview",
+    "test:e2e": "node scripts/desktop.cjs",
+    "test:integration": "vitest run tests/sessionIntegrity.test.ts tests/nativeWindow.test.ts tests/audioIpc.test.ts tests/documentSafety.test.ts tests/audioEngine.test.ts tests/providerLifecycle.test.ts",
+    "test:coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary"
+  },
+  "dependencies": {
+    "@google/genai": "^3.8.0",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^0.475.0",
+    "pdfjs-dist": "^4.10.38",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@electron/osx-sign": "^2.7.2",
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/node": "^22.13.5",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@vitest/coverage-v8": "^5.1.2",
+    "concurrently": "^9.1.2",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.25.0",
+    "playwright": "^1.66.1",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vitest": "^5.1.2",
+    "wait-on": "^8.0.2"
+  }
+}

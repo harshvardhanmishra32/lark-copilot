@@ -1,0 +1,26 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+dist-electron/
+release-*/
+
+# Local builds, private QA evidence and credentials
+.DS_Store
+.backups/
+release/
+coverage/
+docs/qa-evidence/
+edge-min.png
+*.log
+*.enc
+*.p12
+*.pem
+*.key
+*.mobileprovision
+lark-copilot-state*.json
+*.dmg
+*.app/
+*.zip
+.vite-public-env/

@@ -1,0 +1,51 @@
+name: Apple silicon release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run typecheck && npm test
+      - name: Package and verify
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          LARK_LOCAL_ADHOC: '1'
+        run: |
+          test "$(uname -m)" = arm64
+          npm run build:mac -- dir --arm64 --publish never
+          node scripts/verify-mac.cjs
+          mkdir image
+          mv "release-final/mac-arm64/Lark Copilot.app" image/
+          ln -s /Applications image/Applications
+          hdiutil create -srcfolder image -volname 'Lark Copilot' -format UDZO Lark-Copilot-arm64.dmg
+          hdiutil verify Lark-Copilot-arm64.dmg
+          shasum -a 256 Lark-Copilot-arm64.dmg > Lark-Copilot-arm64.dmg.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: Lark-Copilot-arm64.dmg*
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mac
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c Lark-Copilot-arm64.dmg.sha256
+          gh release create "$GITHUB_REF_NAME" Lark-Copilot-arm64.dmg* --repo "$GITHUB_REPOSITORY" --verify-tag --title "Lark Copilot $GITHUB_REF_NAME · Apple silicon" --notes "Download the DMG and drag Lark Copilot into Applications. Ad-hoc signed and not notarized. macOS may block launch. Bring your own API key in Settings → AI. See README for privacy and setup."

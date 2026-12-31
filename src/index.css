@@ -1,0 +1,336 @@
+@import "tailwindcss" source(".");
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* Default / Dark theme — cockpit instruments & matte smoked glass */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101114;
+  --surface: #16181c;
+  --surface-raised: #1e2126;
+  --surface-hover: #252930;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --ink: #eceef2;
+  --ink-secondary: #a1a6b3;
+  --ink-muted: #8c95a6;
+  --accent: #34d399;
+  --accent-hover: #4be0a8;
+  --accent-ink: #071711;
+  --accent-soft: rgba(52, 211, 153, 0.12);
+  --accent-border: rgba(52, 211, 153, 0.3);
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.12);
+  --warn: #f0b44c;
+  --warn-soft: rgba(240, 180, 76, 0.12);
+  --warn-border: rgba(240, 180, 76, 0.35);
+  --err: #f27474;
+  --err-ink: #1b0404;
+  --err-soft: rgba(242, 116, 116, 0.12);
+  --err-border: rgba(242, 116, 116, 0.35);
+  --glass-rgb: 10, 11, 14;
+  --glass-bg: rgba(10, 11, 14, 0.88);
+  --glass-divider: rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+  --keycap-bg: #22252b;
+  --keycap-border: rgba(255, 255, 255, 0.14);
+  --keycap-ink: #c6cbd6;
+  --code-bg: #0c0e11;
+  --code-header: #14171c;
+  --code-border: rgba(255, 255, 255, 0.08);
+  --tok-keyword: #c4b5fd;
+  --tok-string: #86efac;
+  --tok-comment: #7e889c;
+  --tok-number: #fdba74;
+  --tok-type: #7dd3fc;
+  --tok-fn: #93c5fd;
+  --tok-op: #a1a6b3;
+  --selection-bg: rgba(52, 211, 153, 0.25);
+  --selection-ink: #eceef2;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.26);
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Light theme — precision drafting paper */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-raised: #f0f2f5;
+  --surface-hover: #e7eaef;
+  --border: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.17);
+  --ink: #16181d;
+  --ink-secondary: #4e5563;
+  --ink-muted: #555d6b;
+  --accent: #047857;
+  --accent-hover: #065f46;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(4, 120, 87, 0.09);
+  --accent-border: rgba(4, 120, 87, 0.28);
+  --ok: #047857;
+  --ok-soft: rgba(4, 120, 87, 0.09);
+  --warn: #92400e;
+  --warn-soft: rgba(180, 83, 9, 0.1);
+  --warn-border: rgba(180, 83, 9, 0.3);
+  --err: #b91c1c;
+  --err-ink: #ffffff;
+  --err-soft: rgba(185, 28, 28, 0.09);
+  --err-border: rgba(185, 28, 28, 0.28);
+  --glass-rgb: 250, 251, 252;
+  --glass-bg: rgba(250, 251, 252, 0.92);
+  --glass-divider: rgba(15, 23, 42, 0.1);
+  --glass-shadow: 0 14px 36px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.1) inset;
+  --keycap-bg: #eef0f4;
+  --keycap-border: rgba(15, 23, 42, 0.16);
+  --keycap-ink: #383e4a;
+  --code-bg: #f6f8fa;
+  --code-header: #eceff3;
+  --code-border: rgba(15, 23, 42, 0.1);
+  --tok-keyword: #6d28d9;
+  --tok-string: #047857;
+  --tok-comment: #6b7280;
+  --tok-number: #b45309;
+  --tok-type: #0369a1;
+  --tok-fn: #1d4ed8;
+  --tok-op: #4e5563;
+  --selection-bg: rgba(4, 120, 87, 0.18);
+  --selection-ink: #16181d;
+  --scrollbar-thumb: rgba(15, 23, 42, 0.16);
+  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.28);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-ink);
+}
+
+body.overlay-body,
+html.overlay-html {
+  background: transparent !important;
+  overflow: hidden;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Frameless Electron titlebar / overlay drag utilities */
+.drag-region {
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Single-layer matte smoked glass surface for floating overlay */
+.overlay-glass {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: var(--glass-shadow);
+  /* High-contrast foreground tokens so text stays legible at lower background opacities */
+  --ink: #f8fafc;
+  --ink-secondary: rgba(248, 250, 252, 0.9);
+  --ink-muted: rgba(241, 245, 249, 0.78);
+  --surface-raised: rgba(255, 255, 255, 0.14);
+  --surface-hover: rgba(255, 255, 255, 0.1);
+  --glass-divider: rgba(255, 255, 255, 0.16);
+  --ok: #6ee7b7;
+  --warn: #fcd34d;
+  --err: #fca5a5;
+  --accent-soft: rgba(52, 211, 153, 0.22);
+  --accent-border: rgba(52, 211, 153, 0.48);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+.overlay-glass .bg-\[var\(--accent\)\],
+.overlay-glass pre,
+.overlay-glass code {
+  text-shadow: none;
+}
+
+[data-theme="light"] .overlay-glass {
+  --ink: #0f172a;
+  --ink-secondary: rgba(15, 23, 42, 0.88);
+  --ink-muted: rgba(15, 23, 42, 0.7);
+  --surface-raised: rgba(15, 23, 42, 0.09);
+  --surface-hover: rgba(15, 23, 42, 0.06);
+  --glass-divider: rgba(15, 23, 42, 0.15);
+  --ok: #047857;
+  --warn: #92400e;
+  --err: #b91c1c;
+  --accent-soft: rgba(4, 120, 87, 0.12);
+  --accent-border: rgba(4, 120, 87, 0.34);
+  text-shadow: none;
+}
+
+/* Calm precision scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Range slider styling */
+input[type="range"].lark-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--border-strong);
+  outline: none;
+}
+
+input[type="range"].lark-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--accent-border);
+  cursor: pointer;
+  transition: transform 120ms var(--ease-ui);
+}
+
+input[type="range"].lark-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].lark-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  cursor: pointer;
+}
+
+/* Accessible focus ring */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Calm live recording dot (only used when actively recording) */
+@keyframes lark-live-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.live-dot {
+  animation: lark-live-dot 1.8s ease-in-out infinite;
+}
+
+/* Streaming caret */
+@keyframes lark-caret {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.streaming-caret {
+  display: inline-block;
+  width: 6px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.18em;
+  border-radius: 1px;
+  background-color: var(--accent);
+  animation: lark-caret 0.9s ease-in-out infinite;
+}
+
+/* Subtle panel / toast entrance */
+@keyframes lark-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-enter,
+.panel-enter {
+  animation: lark-enter 160ms var(--ease-ui) both;
+}
+
+/* Respect reduced motion across ALL animations and transitions */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
