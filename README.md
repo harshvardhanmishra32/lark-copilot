@@ -50,6 +50,7 @@ Use macOS, Node.js 24 and npm. The desktop app uses Electron, React, TypeScript 
 git clone https://github.com/harshvardhanmishra32/lark-copilot.git
 cd lark-copilot
 npm ci
+node node_modules/electron/install.js
 npm run dev:desktop
 ```
 

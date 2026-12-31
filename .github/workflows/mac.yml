@@ -1,5 +1,10 @@
 name: Apple silicon release
 on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag
+        required: true
   push:
     tags: ['v*']
 permissions:
@@ -11,11 +16,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.tag || github.ref }}
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - run: npm ci
+      - run: node node_modules/electron/install.js
       - run: npm run typecheck && npm test
       - name: Package and verify
         env:
@@ -23,7 +30,7 @@ jobs:
           LARK_LOCAL_ADHOC: '1'
         run: |
           test "$(uname -m)" = arm64
-          npm run build:mac -- dir --arm64 --publish never
+          npm run build:mac -- dir --arm64 --publish never -c.electronDist=node_modules/electron/dist
           node scripts/verify-mac.cjs
           mkdir image
           mv "release-final/mac-arm64/Lark Copilot.app" image/
@@ -46,6 +53,7 @@ jobs:
           name: mac
       - env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           sha256sum -c Lark-Copilot-arm64.dmg.sha256
-          gh release create "$GITHUB_REF_NAME" Lark-Copilot-arm64.dmg* --repo "$GITHUB_REPOSITORY" --verify-tag --title "Lark Copilot $GITHUB_REF_NAME · Apple silicon" --notes "Download the DMG and drag Lark Copilot into Applications. Ad-hoc signed and not notarized. macOS may block launch. Bring your own API key in Settings → AI. See README for privacy and setup."
+          gh release create "$RELEASE_TAG" Lark-Copilot-arm64.dmg* --repo "$GITHUB_REPOSITORY" --verify-tag --title "Lark Copilot $RELEASE_TAG · Apple silicon" --notes "Download the DMG and drag Lark Copilot into Applications. Ad-hoc signed and not notarized. macOS may block launch. Bring your own API key in Settings → AI. See README for privacy and setup."
